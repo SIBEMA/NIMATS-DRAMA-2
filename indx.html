@@ -1,0 +1,1574 @@
+html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drama NIMATS 2027 — Akai Ito (赤い糸)</title>
+
+  <!-- Google Fonts: Shippori Mincho untuk nuansa klasik Jepang & Plus Jakarta Sans untuk kenyamanan baca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: {
+              950: '#120407',
+              900: '#1d060b',
+              800: '#290910',
+              700: '#3b0d17',
+            },
+            thread: {
+              DEFAULT: '#e3343f',
+              glow: '#ff6b74',
+              deep: '#991b23',
+            },
+            gold: {
+              soft: '#ecc068',
+              bright: '#fae0a8',
+              muted: '#b38d42',
+            },
+            ink: {
+              primary: '#fbf5f3',
+              secondary: '#e2d2ce',
+              muted: '#baa5a0',
+            }
+          },
+          fontFamily: {
+            jp: ['"Shippori Mincho"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pengaturan dasar tipografi kontras tinggi (minimal 16px) */
+    html {
+      font-size: 16px;
+      background-color: #120407;
+      color: #fbf5f3;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.72;
+      background-color: #120407;
+      color: #fbf5f3;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-jp {
+      font-family: 'Shippori Mincho', serif;
+    }
+
+    /* Tekstur pola gelombang tradisional Jepang (Seigaiha) halus */
+    .bg-seigaiha {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23ecc068' stroke-opacity='0.055' stroke-width='1'%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='22'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Ccircle cx='0' cy='40' r='38'/%3E%3Ccircle cx='0' cy='40' r='30'/%3E%3Ccircle cx='0' cy='40' r='22'/%3E%3Ccircle cx='80' cy='40' r='38'/%3E%3Ccircle cx='80' cy='40' r='30'/%3E%3Ccircle cx='80' cy='40' r='22'/%3E%3Ccircle cx='20' cy='20' r='38'/%3E%3Ccircle cx='20' cy='20' r='30'/%3E%3Ccircle cx='20' cy='20' r='22'/%3E%3Ccircle cx='60' cy='20' r='38'/%3E%3Ccircle cx='60' cy='20' r='30'/%3E%3Ccircle cx='60' cy='20' r='22'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Sembunyikan scrollbar horizontal pada menu navigasi atas */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Kartu bergaya malam festival */
+    .festival-card {
+      background: linear-gradient(155deg, rgba(41, 9, 16, 0.9) 0%, rgba(20, 4, 8, 0.96) 100%);
+      border: 1px solid rgba(236, 192, 104, 0.24);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.72);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    /* Kartu Hari H (Sorotan Utama Puncak Acara) */
+    .hari-h-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(150deg, #3b0d17 0%, #24060c 52%, #150307 100%);
+      border: 2px solid #ecc068;
+      box-shadow: 0 0 0 1px rgba(227, 52, 63, 0.65), 0 16px 40px -8px rgba(227, 52, 63, 0.42);
+    }
+
+    /* Lapisan kilau emas menyapu kartu Hari H */
+    .hari-h-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(250, 224, 168, 0.05) 35%,
+        rgba(250, 224, 168, 0.24) 50%,
+        rgba(227, 52, 63, 0.12) 65%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Navigasi pill aktif */
+    .nav-pill.active {
+      background-color: rgba(227, 52, 63, 0.26);
+      border-color: #e3343f;
+      color: #fbf5f3;
+      font-weight: 600;
+      box-shadow: 0 0 14px rgba(227, 52, 63, 0.28);
+    }
+
+    /* Offset anchor scroll untuk sticky navbar */
+    section[id] {
+      scroll-margin-top: 6.4rem;
+    }
+
+    /* Lampion interaktif */
+    .lantern-btn {
+      transform-origin: top center;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lantern-glow-aura {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .lantern-btn.burst .lantern-glow-aura {
+      opacity: 1 !important;
+      transform: scale(1.28);
+    }
+
+    /* Kartu tokoh interaktif dengan aura elemen */
+    .char-card {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      --aura-color: #ecc068;
+      --aura-rgb: 236, 192, 104;
+    }
+
+    .char-card.is-active {
+      border-color: var(--aura-color) !important;
+      box-shadow: 0 0 32px rgba(var(--aura-rgb), 0.36), inset 0 0 22px rgba(var(--aura-rgb), 0.12);
+      transform: translateY(-3px);
+    }
+
+    .char-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease, opacity 0.28s ease, margin-top 0.28s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .char-card.is-active .char-details {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.85rem;
+    }
+
+    .char-details-inner {
+      overflow: hidden;
+    }
+
+    /* Stempel Hanko Jepang 役 */
+    .hanko-seal {
+      transform: rotate(-8deg) scale(1.35);
+      opacity: 0.25;
+      transition: transform 0.45s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .hanko-seal.stamped {
+      transform: rotate(-6deg) scale(1);
+      opacity: 1;
+      box-shadow: 0 0 22px rgba(227, 52, 63, 0.42);
+    }
+
+    /* Semua animasi hanya berjalan jika pengguna tidak mengaktifkan Reduce Motion */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes lanternSway {
+        0%, 100% { transform: rotate(-2.5deg); }
+        50% { transform: rotate(2.5deg); }
+      }
+
+      @keyframes lanternSwayReverse {
+        0%, 100% { transform: rotate(2.2deg); }
+        50% { transform: rotate(-2.2deg); }
+      }
+
+      @keyframes lanternTapSwing {
+        0% { transform: rotate(0deg); }
+        20% { transform: rotate(11deg); }
+        42% { transform: rotate(-9deg); }
+        65% { transform: rotate(6deg); }
+        84% { transform: rotate(-3deg); }
+        100% { transform: rotate(0deg); }
+      }
+
+      @keyframes shimmerSweep {
+        0%, 55% { left: -130%; }
+        100% { left: 165%; }
+      }
+
+      @keyframes borderBreathing {
+        0%, 100% {
+          box-shadow: 0 0 0 1px rgba(227, 52, 63, 0.55), 0 14px 36px -8px rgba(227, 52, 63, 0.35);
+        }
+        50% {
+          box-shadow: 0 0 0 2px rgba(250, 224, 168, 0.75), 0 18px 46px -6px rgba(227, 52, 63, 0.62);
+        }
+      }
+
+      @keyframes sparkTwinkle {
+        0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.85); }
+        50% { opacity: 1; transform: translateY(-7px) scale(1.2); }
+      }
+
+      @keyframes paradeDash {
+        to { stroke-dashoffset: -28; }
+      }
+
+      @keyframes miniLanternBob {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-2.5px) rotate(4deg); }
+      }
+
+      @keyframes emberRise {
+        0% {
+          transform: translateY(0) translateX(0) scale(0.7);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.85;
+        }
+        80% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-135px) translateX(var(--drift, 14px)) scale(1.1);
+          opacity: 0;
+        }
+      }
+
+      @keyframes emblemPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.07); }
+      }
+
+      @keyframes dragonFloat {
+        0%, 100% { transform: translateY(0px); opacity: 0.48; }
+        50% { transform: translateY(-6px); opacity: 0.62; }
+      }
+
+      .lantern-sway-1 {
+        animation: lanternSway 6.2s ease-in-out infinite;
+      }
+
+      .lantern-sway-2 {
+        animation: lanternSwayReverse 7.1s ease-in-out infinite;
+      }
+
+      .lantern-sway-3 {
+        animation: lanternSway 6.8s ease-in-out infinite 0.8s;
+      }
+
+      .lantern-btn.swing-tap {
+        animation: lanternTapSwing 1.15s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      .hari-h-card {
+        animation: borderBreathing 4.2s ease-in-out infinite;
+      }
+
+      .hari-h-card::before {
+        animation: shimmerSweep 4.8s ease-in-out infinite;
+      }
+
+      .corner-spark-1 { animation: sparkTwinkle 2.6s ease-in-out infinite; }
+      .corner-spark-2 { animation: sparkTwinkle 3.2s ease-in-out infinite 0.9s; }
+      .corner-spark-3 { animation: sparkTwinkle 2.9s ease-in-out infinite 1.6s; }
+
+      .parade-route-line {
+        animation: paradeDash 1.4s linear infinite;
+      }
+
+      .mini-lantern-bob-1 {
+        transform-origin: top center;
+        animation: miniLanternBob 2.4s ease-in-out infinite;
+      }
+
+      .mini-lantern-bob-2 {
+        transform-origin: top center;
+        animation: miniLanternBob 2.4s ease-in-out infinite 0.6s;
+      }
+
+      .ember-particle {
+        animation: emberRise var(--dur, 6s) ease-in-out infinite var(--delay, 0s);
+      }
+
+      .char-card.is-active .char-emblem {
+        animation: emblemPulse 2.2s ease-in-out infinite;
+      }
+
+      .dragon-ambient {
+        animation: dragonFloat 7.5s ease-in-out infinite;
+      }
+
+      .reveal-block {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .reveal-block.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pastikan jika reduced motion aktif, elemen langsung terlihat rapi */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-block {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hanko-seal {
+        transform: rotate(-6deg) scale(1) !important;
+        opacity: 1 !important;
+      }
+      #akai-ito-active {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-seigaiha antialiased selection:bg-thread selection:text-ink-primary relative">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY FROSTED-GLASS NAVIGATION BAR (MOBILE-FIRST)                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#120407]/88 border-b border-gold-soft/25 shadow-xl">
+    <div class="max-w-5xl mx-auto px-4 pt-2.5 pb-2">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <a href="#pembuka" class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-night-800 border border-thread flex items-center justify-center shadow-[0_0_12px_rgba(227,52,63,0.5)]">
+            <svg class="w-4 h-4 text-thread-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 15c3.5 0 4.5-6 8-6s4.5 6 8 6" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="2.4" fill="#e3343f"/>
+            </svg>
+          </span>
+          <span class="font-jp font-bold text-base sm:text-lg tracking-wide text-ink-primary">
+            Akai Ito <span class="text-thread">·</span> <span class="text-gold-soft">NIMATS 2027</span>
+          </span>
+        </a>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-night-800 border border-gold-soft/30 text-gold-bright shrink-0">
+          赤い糸
+        </span>
+      </div>
+
+      <!-- Horizontal scrollable jump links -->
+      <nav aria-label="Navigasi Bagian Panduan" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <a href="#pembuka" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Pembuka</a>
+        <a href="#nimats" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">NIMATS</a>
+        <a href="#konsep" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Konsep</a>
+        <a href="#cerita" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Cerita</a>
+        <a href="#tokoh" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Tokoh</a>
+        <a href="#posisi" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Posisi</a>
+        <a href="#casting" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Casting</a>
+        <a href="#jadwal" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Jadwal</a>
+        <a href="#proses" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Proses</a>
+        <a href="#benefit" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-sm text-ink-secondary border border-transparent hover:border-gold-soft/30 transition">Benefit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- WRAPPER UTAMA DENGAN BENANG MERAH SVG YANG TERGAMBAR SAAT SCROLL      -->
+  <!-- ===================================================================== -->
+  <div id="story-canvas-wrapper" class="relative overflow-hidden">
+    <!-- Kanvas SVG Benang Merah Kontinu -->
+    <svg id="akai-ito-svg" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-0" preserveAspectRatio="none">
+      <defs>
+        <filter id="redThreadGlow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="4.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <!-- Jalur dasar redup -->
+      <path id="akai-ito-base" fill="none" stroke="#e3343f" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Jalur utama benang merah menyala yang tergambar saat scroll -->
+      <path id="akai-ito-active" fill="none" stroke="#ff6b74" stroke-opacity="0.88" stroke-width="2.75" stroke-linecap="round" filter="url(#redThreadGlow)" />
+      <!-- Simpul-simpul ikatan benang antar bagian -->
+      <g id="akai-ito-knots"></g>
+    </svg>
+
+    <!-- =================================================================== -->
+    <!-- 1. PEMBUKA (HERO SECTION)                                           -->
+    <!-- =================================================================== -->
+    <section id="pembuka" class="relative z-10 pt-8 pb-16 sm:pt-14 sm:pb-24 px-4">
+      <!-- Cahaya radial atmosfer malam festival -->
+      <div aria-hidden="true" class="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-[96vw] max-w-3xl h-[440px] rounded-full bg-[#e3343f]/15 blur-3xl"></div>
+
+      <!-- Partikel Bara Api & Cahaya Lampion Melayang (Hero Embers) -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <span class="ember-particle absolute bottom-12 left-[14%] w-1.5 h-1.5 rounded-full bg-gold-bright shadow-[0_0_8px_#ecc068]" style="--dur: 5.5s; --delay: 0.2s; --drift: 16px;"></span>
+        <span class="ember-particle absolute bottom-20 left-[28%] w-2 h-2 rounded-full bg-thread-glow shadow-[0_0_10px_#e3343f]" style="--dur: 6.8s; --delay: 1.4s; --drift: -18px;"></span>
+        <span class="ember-particle absolute bottom-10 left-[52%] w-1.5 h-1.5 rounded-full bg-gold-soft shadow-[0_0_8px_#ecc068]" style="--dur: 6.1s; --delay: 2.3s; --drift: 12px;"></span>
+        <span class="ember-particle absolute bottom-16 right-[24%] w-2 h-2 rounded-full bg-thread-glow shadow-[0_0_10px_#e3343f]" style="--dur: 7.2s; --delay: 0.8s; --drift: -14px;"></span>
+        <span class="ember-particle absolute bottom-8 right-[12%] w-1.5 h-1.5 rounded-full bg-gold-bright shadow-[0_0_8px_#ecc068]" style="--dur: 5.8s; --delay: 3.1s; --drift: 20px;"></span>
+      </div>
+
+      <!-- Barisan Lampion Merah Interaktif (Tap/Click untuk mengayunkan & menyalakan pendar emas) -->
+      <div class="max-w-4xl mx-auto relative flex items-start justify-between px-1 sm:px-8 -mt-8 mb-2">
+        <!-- Lampion 1: 祭 (Matsuri) -->
+        <button type="button" aria-label="Sentuh lampion Matsuri untuk mengayunkannya" class="lantern-btn lantern-sway-1 relative w-16 sm:w-20 focus:outline-none group">
+          <span class="lantern-glow-aura pointer-events-none absolute inset-2 top-7 rounded-full bg-gold-soft/30 blur-xl opacity-45 group-hover:opacity-85"></span>
+          <svg viewBox="0 0 90 165" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto relative z-10">
+            <defs>
+              <radialGradient id="chochinGrad1" cx="50%" cy="48%" r="52%">
+                <stop offset="0%" stop-color="#ffb36b"/>
+                <stop offset="52%" stop-color="#e3343f"/>
+                <stop offset="100%" stop-color="#750b14"/>
+              </radialGradient>
+            </defs>
+            <line x1="45" y1="0" x2="45" y2="24" stroke="#ecc068" stroke-width="2"/>
+            <rect x="29" y="22" width="32" height="7" rx="3.5" fill="#1d060b" stroke="#ecc068" stroke-width="1.5"/>
+            <rect x="16" y="29" width="58" height="84" rx="28" fill="url(#chochinGrad1)" stroke="#ecc068" stroke-width="1.6"/>
+            <path d="M18 49 Q45 54 72 49" stroke="#57070e" stroke-width="1.4"/>
+            <path d="M16 71 Q45 76 74 71" stroke="#57070e" stroke-width="1.4"/>
+            <path d="M18 93 Q45 98 72 93" stroke="#57070e" stroke-width="1.4"/>
+            <text x="45" y="79" text-anchor="middle" fill="#fbf5f3" font-family="Shippori Mincho, serif" font-weight="800" font-size="24">祭</text>
+            <rect x="29" y="113" width="32" height="7" rx="3.5" fill="#1d060b" stroke="#ecc068" stroke-width="1.5"/>
+            <path d="M38 120 L35 148 M45 120 L45 154 M52 120 L55 148" stroke="#ecc068" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Lampion 2 (Tengah kecil): 糸 (Ito / Benang) -->
+        <button type="button" aria-label="Sentuh lampion Benang Merah untuk mengayunkannya" class="lantern-btn lantern-sway-3 relative w-13 sm:w-16 focus:outline-none group">
+          <span class="lantern-glow-aura pointer-events-none absolute inset-2 top-5 rounded-full bg-thread-glow/35 blur-xl opacity-45 group-hover:opacity-85"></span>
+          <svg viewBox="0 0 90 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto relative z-10">
+            <line x1="45" y1="0" x2="45" y2="18" stroke="#ecc068" stroke-width="2"/>
+            <rect x="31" y="16" width="28" height="6" rx="3" fill="#1d060b" stroke="#ecc068" stroke-width="1.5"/>
+            <rect x="19" y="22" width="52" height="74" rx="25" fill="url(#chochinGrad1)" stroke="#ecc068" stroke-width="1.5"/>
+            <path d="M20 42 Q45 46 70 42" stroke="#57070e" stroke-width="1.3"/>
+            <path d="M19 60 Q45 64 71 60" stroke="#57070e" stroke-width="1.3"/>
+            <path d="M20 78 Q45 82 70 78" stroke="#57070e" stroke-width="1.3"/>
+            <text x="45" y="67" text-anchor="middle" fill="#fbf5f3" font-family="Shippori Mincho, serif" font-weight="800" font-size="22">糸</text>
+            <rect x="31" y="96" width="28" height="6" rx="3" fill="#1d060b" stroke="#ecc068" stroke-width="1.5"/>
+            <path d="M39 102 L37 128 M45 102 L45 133 M51 102 L53 128" stroke="#ecc068" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Lampion 3: 龍 (Ryū / Naga) -->
+        <button type="button" aria-label="Sentuh lampion Naga Ryujin untuk mengayunkannya" class="lantern-btn lantern-sway-2 relative w-16 sm:w-20 focus:outline-none group">
+          <span class="lantern-glow-aura pointer-events-none absolute inset-2 top-7 rounded-full bg-gold-soft/30 blur-xl opacity-45 group-hover:opacity-85"></span>
+          <svg viewBox="0 0 90 165" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto relative z-10">
+            <line x1="45" y1="0" x2="45" y2="24" stroke="#ecc068" stroke-width="2"/>
+            <rect x="29" y="22" width="32" height="7" rx="3.5" fill="#1d060b" stroke="#ecc068" stroke-width="1.5"/>
+            <rect x="16" y="29" width="58" height="84" rx="28" fill="url(#chochinGrad1)" stroke="#ecc068" stroke-width="1.6"/>
+            <path d="M18 49 Q45 54 72 49" stroke="#57070e" stroke-width="1.4"/>
+            <path d="M16 71 Q45 76 74 71" stroke="#57070e" stroke-width="1.4"/>
+            <path d="M18 93 Q45 98 72 93" stroke="#57070e" stroke-width="1.4"/>
+            <text x="45" y="79" text-anchor="middle" fill="#fbf5f3" font-family="Shippori Mincho, serif" font-weight="800" font-size="24">龍</text>
+            <rect x="29" y="113" width="32" height="7" rx="3.5" fill="#1d060b" stroke="#ecc068" stroke-width="1.5"/>
+            <path d="M38 120 L35 148 M45 120 L45 154 M52 120 L55 148" stroke="#ecc068" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Konten Utama Hero -->
+      <div class="max-w-3xl mx-auto text-center relative pt-2">
+        <!-- Siluet Naga Pelindung Ryūjin dengan Sorotan Sisik Emas -->
+        <div aria-hidden="true" class="dragon-ambient pointer-events-none absolute inset-x-0 -top-10 flex justify-center -z-10 opacity-50">
+          <svg class="w-full max-w-xl h-auto" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bulan purnama festival -->
+            <circle cx="300" cy="155" r="118" fill="#290910" stroke="#ecc068" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle cx="300" cy="155" r="95" stroke="#e3343f" stroke-opacity="0.3" stroke-width="1.2"/>
+            <!-- Tubuh melingkar Ryūjin -->
+            <path d="M110 228 C 142 108, 236 52, 328 74 C 418 95, 478 166, 442 232 C 410 286, 314 282, 264 236 C 224 198, 248 140, 305 135 C 350 130, 386 165, 366 202"
+                  stroke="#ecc068" stroke-opacity="0.52" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <!-- Pola sisik emas di punggung naga -->
+            <path d="M110 228 C 142 108, 236 52, 328 74 C 418 95, 478 166, 442 232 C 410 286, 314 282, 264 236 C 224 198, 248 140, 305 135 C 350 130, 386 165, 366 202"
+                  stroke="#120407" stroke-width="9" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>
+            <!-- Kepala, tanduk, dan kumis naga -->
+            <path d="M366 202 L395 190 L384 212 L408 214 L376 226 Z" fill="#ecc068" fill-opacity="0.65"/>
+            <path d="M373 194 C 380 174, 394 166, 408 163 M364 198 C 367 179, 376 169, 388 162" stroke="#fae0a8" stroke-opacity="0.72" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M398 208 C 428 202, 452 216, 472 204 M394 218 C 422 226, 445 242, 468 236" stroke="#ff6b74" stroke-opacity="0.78" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Ornamen awan Jepang -->
+            <path d="M84 140 H150 C160 140 160 128 150 128 H124 C116 128 116 118 126 118 H168" stroke="#ecc068" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M438 104 H498 C507 104 507 93 497 93 H470 C462 93 462 84 472 84 H516" stroke="#ecc068" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Badge Temu Perdana -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-night-800/95 border border-gold-soft/35 text-gold-soft text-sm font-medium mb-5 shadow-md">
+          <span class="w-2 h-2 rounded-full bg-thread"></span>
+          <span>Temu Perdana Volunteer · Pendidikan Bahasa Jepang</span>
+        </div>
+
+        <!-- Judul Utama -->
+        <h1 class="font-jp font-extrabold text-3xl sm:text-5xl md:text-[3.35rem] leading-tight text-ink-primary tracking-tight mb-4">
+          Selamat datang di drama NIMATS 2027
+        </h1>
+
+        <!-- Subjudul Akai Ito -->
+        <div class="inline-block relative my-2 px-6 py-2.5 rounded-2xl bg-night-900/95 border border-thread/70 shadow-[0_0_30px_rgba(227,52,63,0.34)]">
+          <p class="font-jp font-bold text-2xl sm:text-3xl text-ink-primary tracking-wide">
+            Akai Ito <span class="text-thread-glow font-extrabold">(赤い糸)</span>
+          </p>
+        </div>
+
+        <!-- Sambutan Volunteer -->
+        <p class="mt-6 text-ink-secondary text-base sm:text-lg max-w-2xl mx-auto leading-relaxed bg-night-950/75 backdrop-blur-xs p-5 sm:p-6 rounded-2xl border border-gold-soft/20">
+          Selamat karena kalian sudah diterima menjadi volunteer drama NIMATS 2027! Halaman ini merangkum seluruh penjelasan temu perdana bersama divisi drama (koordinator: <strong class="text-gold-soft font-semibold">David Wahyu Ilham Yahya, PBJ 2024</strong>) sebagai panduan lengkap kalian menuju panggung utama.
+        </p>
+
+        <!-- Tombol Aksi Cepat -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#nimats" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-thread hover:bg-thread-glow text-ink-primary font-semibold text-base shadow-[0_6px_24px_rgba(227,52,63,0.45)] transition">
+            <span>Jelajahi Panduan</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <a href="#casting" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-night-800/95 hover:bg-night-700 text-gold-soft border border-gold-soft/45 font-semibold text-base transition">
+            <span>Langkah Casting</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. APA ITU NIMATS (3 KARTU DENGAN EFEK KHUSUS LONG MARCH & HARI H)  -->
+    <!-- =================================================================== -->
+    <section id="nimats" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">01 · Mengenal Festival</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">Apa itu NIMATS?</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-thread to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div class="festival-card rounded-2xl p-6 sm:p-8 mb-8 max-w-4xl mx-auto">
+          <p class="text-ink-secondary text-base sm:text-lg leading-relaxed">
+            <strong class="text-ink-primary font-semibold">NIMATS</strong> adalah festival Jepang tahunan yang diselenggarakan oleh <strong class="text-gold-soft font-semibold">Prodi Pendidikan Bahasa Jepang</strong>. Kemeriahannya menghadirkan beragam sajian khas festival Jepang: mulai dari penampilan panggung, cosplay, coswalk, band, berbagai perlombaan, hingga pertunjukan drama.
+          </p>
+          <p class="text-ink-secondary text-base mt-3">
+            Rangkaian acara NIMATS terbagi menjadi <strong class="text-ink-primary">tiga bagian utama</strong>:
+          </p>
+        </div>
+
+        <!-- 3 Kartu Rangkaian NIMATS -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- KARTU 1: LONG MARCH (Dengan jalur pawai animasi, lampion mini & badge Turut Meramaikan Pawai) -->
+          <article class="festival-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden border-thread/45">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-night-950 border border-thread/50 flex items-center justify-center font-jp font-bold text-thread-glow text-lg">
+                  壱
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-thread/20 text-thread-glow border border-thread/55">
+                  <span class="w-1.5 h-1.5 rounded-full bg-thread-glow"></span>
+                  Turut Meramaikan Pawai
+                </span>
+              </div>
+
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-2">Long March (Pawai)</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Pawai pembuka untuk menyemarakkan jalanan dan memperkenalkan NIMATS kepada masyarakat. Tim drama juga dapat turut meramaikan pawai ini sebelum puncak acara tiba.
+              </p>
+            </div>
+
+            <!-- Ilustrasi SVG Jalur Pawai Bergerak & Lampion Mini Berayun -->
+            <div class="mt-5 pt-3 border-t border-gold-soft/15" aria-hidden="true">
+              <svg viewBox="0 0 260 54" class="w-full h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Garis jalan dasar -->
+                <path d="M12 40 Q 75 24, 130 36 T 248 30" stroke="#ecc068" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round"/>
+                <!-- Jalur pawai putus-putus bergerak maju -->
+                <path class="parade-route-line" d="M12 40 Q 75 24, 130 36 T 248 30" stroke="#ff6b74" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+                <!-- Lampion mini 1 diarak -->
+                <g class="mini-lantern-bob-1">
+                  <line x1="68" y1="6" x2="68" y2="12" stroke="#ecc068" stroke-width="1.3"/>
+                  <rect x="61" y="12" width="14" height="18" rx="6" fill="#e3343f" stroke="#ecc068" stroke-width="1.2"/>
+                </g>
+                <!-- Lampion mini 2 diarak -->
+                <g class="mini-lantern-bob-2">
+                  <line x1="185" y1="4" x2="185" y2="10" stroke="#ecc068" stroke-width="1.3"/>
+                  <rect x="178" y="10" width="14" height="18" rx="6" fill="#e3343f" stroke="#ecc068" stroke-width="1.2"/>
+                </g>
+                <!-- Titik tujuan pawai -->
+                <circle cx="248" cy="30" r="4" fill="#ecc068"/>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KARTU 2: LOMBA AKADEMIK (Dengan sudut siku ornamen Jepang bersih) -->
+          <article class="festival-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+            <!-- Ornamen sudut siku Jepang -->
+            <svg aria-hidden="true" class="absolute top-3 right-3 w-8 h-8 text-gold-soft/30" viewBox="0 0 32 32" fill="none">
+              <path d="M28 4 H10 M28 4 V22" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <svg aria-hidden="true" class="absolute bottom-3 left-3 w-8 h-8 text-gold-soft/30" viewBox="0 0 32 32" fill="none">
+              <path d="M4 28 H22 M4 28 V10" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-night-950 border border-gold-soft/35 flex items-center justify-center font-jp font-bold text-gold-soft text-lg">
+                  弐
+                </span>
+                <span class="text-xs font-medium px-3 py-1 rounded-full bg-night-950/90 text-ink-muted border border-gold-soft/20">
+                  Rangkaian 2
+                </span>
+              </div>
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-2">Lomba Akademik</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Rangkaian kompetisi seputar kemampuan bahasa Jepang dan wawasan budaya yang diikuti oleh para peserta dari berbagai kalangan.
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-gold-soft/15 flex items-center justify-between text-sm text-ink-muted">
+              <span>Kompetisi Bahasa & Budaya</span>
+              <span class="font-jp text-gold-soft">学問</span>
+            </div>
+          </article>
+
+          <!-- KARTU 3: HARI H (Sorotan Utama dengan Shimmer Emas, Pulse Border & Percikan Bara Api Sudut) -->
+          <article class="hari-h-card rounded-2xl p-6 flex flex-col justify-between">
+            <!-- Percikan bara api emas & merah di sudut kartu -->
+            <span aria-hidden="true" class="corner-spark-1 pointer-events-none absolute top-3 right-4 w-2 h-2 rounded-full bg-gold-bright shadow-[0_0_10px_#fae0a8]"></span>
+            <span aria-hidden="true" class="corner-spark-2 pointer-events-none absolute bottom-4 right-5 w-1.5 h-1.5 rounded-full bg-thread-glow shadow-[0_0_8px_#ff6b74]"></span>
+            <span aria-hidden="true" class="corner-spark-3 pointer-events-none absolute bottom-5 left-5 w-1.5 h-1.5 rounded-full bg-gold-soft shadow-[0_0_8px_#ecc068]"></span>
+
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-thread text-ink-primary flex items-center justify-center font-jp font-bold text-lg shadow-[0_0_14px_rgba(227,52,63,0.65)]">
+                  参
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full bg-gradient-to-r from-gold-soft to-gold-bright text-night-950 shadow-md">
+                  <span>★ Drama Tampil · Puncak Acara</span>
+                </span>
+              </div>
+
+              <h3 class="font-jp font-bold text-2xl text-gold-bright mb-2">Hari H Festival</h3>
+              <p class="text-ink-primary text-base leading-relaxed">
+                Puncak perayaan NIMATS! Di <strong class="text-gold-bright">Hari H</strong> inilah tim drama tampil di panggung utama, biasanya menjadi sajian penutup di bagian akhir acara.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-5 pt-3 border-t border-gold-soft/30 flex items-center justify-between text-sm font-semibold text-gold-bright">
+              <span>Panggung Utama Penutup Acara</span>
+              <span class="font-jp text-base">舞台</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. KONSEP DRAMA                                                     -->
+    <!-- =================================================================== -->
+    <section id="konsep" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="festival-card rounded-3xl p-7 sm:p-10 relative overflow-hidden border-gold-soft/35">
+          <svg aria-hidden="true" class="absolute top-3 right-3 w-14 h-14 text-gold-soft/20" viewBox="0 0 60 60" fill="none">
+            <path d="M55 5 H15 M55 5 V45 M45 15 H25 M45 15 V35" stroke="currentColor" stroke-width="2"/>
+          </svg>
+
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">02 · Identitas Panggung</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-3xl text-ink-primary mt-1.5 mb-5">Konsep Drama NIMATS</h2>
+
+          <p class="text-ink-secondary text-base sm:text-lg leading-relaxed">
+            Setiap tahun, NIMATS memiliki <strong class="text-gold-soft font-semibold">icon</strong>—yaitu karakter ikonik yang mewakili NIMATS tahun tersebut lengkap dengan jalan ceritanya. Misi utama divisi drama adalah <strong class="text-ink-primary">menghidupkan kisah sang icon ke atas panggung</strong> agar seluruh penonton dapat merasakan langsung dunia dan emosi ceritanya.
+          </p>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. GARIS BESAR CERITA: AKAI ITO                                     -->
+    <!-- =================================================================== -->
+    <section id="cerita" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <!-- Partikel bara api halus di latar cerita -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <span class="ember-particle absolute bottom-10 left-[18%] w-1.5 h-1.5 rounded-full bg-thread-glow shadow-[0_0_8px_#e3343f]" style="--dur: 6.4s; --delay: 0.5s; --drift: 15px;"></span>
+        <span class="ember-particle absolute bottom-14 right-[20%] w-1.5 h-1.5 rounded-full bg-gold-soft shadow-[0_0_8px_#ecc068]" style="--dur: 5.9s; --delay: 1.8s; --drift: -15px;"></span>
+      </div>
+
+      <div class="max-w-4xl mx-auto relative">
+        <div class="text-center mb-10">
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">03 · Dunia & Premis</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">
+            Garis Besar Cerita: <span class="text-thread-glow">Akai Ito</span>
+          </h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-thread to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Makna Akai Ito -->
+          <div class="festival-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-thread/20 border border-thread/55 font-jp font-bold text-thread-glow text-lg">赤い糸</span>
+              <h3 class="font-jp font-bold text-xl text-ink-primary">Makna Akai Ito</h3>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed">
+              <em class="text-ink-primary font-medium">Akai Ito</em> (赤い糸) berarti <strong class="text-gold-soft">benang merah</strong>—simbol ikatan takdir yang menghubungkan orang-orang yang ditakdirkan terhubung, menyatu dengan empat elemen yang merepresentasikan NIMATS serta legenda naga pelindung.
+            </p>
+          </div>
+
+          <!-- Latar Kota Yotsuba & Ryūjin -->
+          <div class="festival-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-gold-soft/15 border border-gold-soft/45 font-jp font-bold text-gold-soft text-lg">四葉</span>
+              <h3 class="font-jp font-bold text-xl text-ink-primary">Kota Yotsuba & Ryūjin</h3>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed">
+              Cerita berlatar di kota <strong class="text-ink-primary">Yotsuba</strong>. Setiap orang terlahir dari salah satu dari empat ras: <strong class="text-gold-soft">Angin, Air, Api, atau Tanah</strong>. Warganya memercayai <strong class="text-ink-primary">Ryūjin</strong>, naga pelindung keempat elemen, dan merayakannya lewat <strong class="text-gold-soft">Festival Naga</strong> tahunan.
+            </p>
+          </div>
+
+          <!-- Konflik -->
+          <div class="festival-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-9 h-9 rounded-lg bg-night-950 border border-thread/45 flex items-center justify-center text-thread-glow font-bold">!</span>
+              <h3 class="font-jp font-bold text-xl text-ink-primary">Konflik Kota</h3>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed">
+              Yotsuba dipimpin dengan aturan yang sangat ketat. Para penjaga berpatroli di mana-mana, membuat warga kota merasa terkekang dalam keseharian mereka.
+            </p>
+          </div>
+
+          <!-- Premis -->
+          <div class="festival-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-9 h-9 rounded-lg bg-night-950 border border-gold-soft/45 flex items-center justify-center text-gold-soft font-jp font-bold">序</span>
+              <h3 class="font-jp font-bold text-xl text-ink-primary">Premis Awal</h3>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed">
+              Menjelang Festival Naga, datang seorang pengembara tanpa ingatan dengan <strong class="text-thread-glow font-semibold">gelang merah misterius</strong>. Gelang itu seketika membuat para penjaga dan pemimpin kota langsung waspada.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. PARA TOKOH (KARTU INTERAKTIF DENGAN AURA ELEMEN SAAT DIKETUK)     -->
+    <!-- =================================================================== -->
+    <section id="tokoh" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">04 · Empat Elemen & Warga</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">Para Tokoh</h2>
+          <p class="text-sm text-ink-muted mt-2">Ketuk kartu tokoh untuk menyalakan aura elemen dan melihat karakternya</p>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-thread to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1. Angin (風, pale mint green #7ee8b7) -->
+          <article role="button" tabindex="0" aria-expanded="false"
+            class="char-card festival-card rounded-2xl p-6 relative overflow-hidden"
+            style="--aura-color: #7ee8b7; --aura-rgb: 126, 232, 183;">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-3 -bottom-5 font-jp font-extrabold text-8xl text-[#7ee8b7]/[0.08] select-none">風</div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="char-emblem w-16 h-16 rounded-full shrink-0 flex items-center justify-center shadow-lg border-2 border-ink-primary/30" style="background-color: #7ee8b7; color: #0a291b;">
+                  <span class="font-jp font-extrabold text-3xl leading-none">風</span>
+                </div>
+                <div>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-thread text-ink-primary mb-1">
+                    Tokoh Utama
+                  </span>
+                  <h3 class="font-jp font-bold text-2xl text-ink-primary">Angin</h3>
+                </div>
+              </div>
+              <span class="text-xs text-ink-muted border border-gold-soft/20 rounded-full px-2.5 py-1">Ketuk</span>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed relative z-10">
+              Pengembara berambut putih yang bebas, usil, dan agak songong. Kehilangan ingatan, hanya ingat namanya, dan memakai <strong class="text-thread-glow">gelang merah misterius</strong>.
+            </p>
+            <div class="char-details relative z-10">
+              <div class="char-details-inner">
+                <div class="pt-3 border-t border-[#7ee8b7]/30 text-sm text-[#b9f7db]">
+                  <strong>Aura Angin (風):</strong> Bebas seperti hembusan angin yang sulit ditebak, santai menghadapi aturan ketat, namun menyimpan misteri besar di balik gelang merahnya.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Air (水, light blue #6ec8ff) -->
+          <article role="button" tabindex="0" aria-expanded="false"
+            class="char-card festival-card rounded-2xl p-6 relative overflow-hidden"
+            style="--aura-color: #6ec8ff; --aura-rgb: 110, 200, 255;">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-3 -bottom-5 font-jp font-extrabold text-8xl text-[#6ec8ff]/[0.08] select-none">水</div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="char-emblem w-16 h-16 rounded-full shrink-0 flex items-center justify-center shadow-lg border-2 border-ink-primary/30" style="background-color: #6ec8ff; color: #092236;">
+                  <span class="font-jp font-extrabold text-3xl leading-none">水</span>
+                </div>
+                <div>
+                  <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-night-950 text-ink-muted border border-gold-soft/20 mb-1">
+                    Ras Air
+                  </span>
+                  <h3 class="font-jp font-bold text-2xl text-ink-primary">Air</h3>
+                </div>
+              </div>
+              <span class="text-xs text-ink-muted border border-gold-soft/20 rounded-full px-2.5 py-1">Ketuk</span>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed relative z-10">
+              Warga Yotsuba yang baik hati dan penuh empati. Menolong Angin saat pertama kali datang.
+            </p>
+            <div class="char-details relative z-10">
+              <div class="char-details-inner">
+                <div class="pt-3 border-t border-[#6ec8ff]/30 text-sm text-[#bfe6ff]">
+                  <strong>Aura Air (水):</strong> Lembut, tulus, dan peka terhadap orang di sekitarnya—menjadi jembatan pertama bagi Angin untuk mengenal kehidupan di Yotsuba.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Api (火, orange #ff8c42) -->
+          <article role="button" tabindex="0" aria-expanded="false"
+            class="char-card festival-card rounded-2xl p-6 relative overflow-hidden"
+            style="--aura-color: #ff8c42; --aura-rgb: 255, 140, 66;">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-3 -bottom-5 font-jp font-extrabold text-8xl text-[#ff8c42]/[0.08] select-none">火</div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="char-emblem w-16 h-16 rounded-full shrink-0 flex items-center justify-center shadow-lg border-2 border-ink-primary/30" style="background-color: #ff8c42; color: #2b1000;">
+                  <span class="font-jp font-extrabold text-3xl leading-none">火</span>
+                </div>
+                <div>
+                  <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-night-950 text-ink-muted border border-gold-soft/20 mb-1">
+                    Ras Api
+                  </span>
+                  <h3 class="font-jp font-bold text-2xl text-ink-primary">Api</h3>
+                </div>
+              </div>
+              <span class="text-xs text-ink-muted border border-gold-soft/20 rounded-full px-2.5 py-1">Ketuk</span>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed relative z-10">
+              Tabib sekaligus pandai besi. Kelihatannya ketus, tapi peduli dan suka membantu.
+            </p>
+            <div class="char-details relative z-10">
+              <div class="char-details-inner">
+                <div class="pt-3 border-t border-[#ff8c42]/30 text-sm text-[#ffd2b3]">
+                  <strong>Aura Api (火):</strong> Tegas di luar namun berhati hangat—keahliannya meracik obat dan menempa logam menjadikannya sosok andalan warga.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Tanah (土, sandy brown #cfa06e) -->
+          <article role="button" tabindex="0" aria-expanded="false"
+            class="char-card festival-card rounded-2xl p-6 relative overflow-hidden"
+            style="--aura-color: #cfa06e; --aura-rgb: 207, 160, 110;">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-3 -bottom-5 font-jp font-extrabold text-8xl text-[#cfa06e]/[0.08] select-none">土</div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="char-emblem w-16 h-16 rounded-full shrink-0 flex items-center justify-center shadow-lg border-2 border-ink-primary/30" style="background-color: #cfa06e; color: #261606;">
+                  <span class="font-jp font-extrabold text-3xl leading-none">土</span>
+                </div>
+                <div>
+                  <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-night-950 text-ink-muted border border-gold-soft/20 mb-1">
+                    Ras Tanah
+                  </span>
+                  <h3 class="font-jp font-bold text-2xl text-ink-primary">Tanah</h3>
+                </div>
+              </div>
+              <span class="text-xs text-ink-muted border border-gold-soft/20 rounded-full px-2.5 py-1">Ketuk</span>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed relative z-10">
+              Pemimpin pasukan penjaga. Tegas, disiplin, dan sangat menjunjung aturan.
+            </p>
+            <div class="char-details relative z-10">
+              <div class="char-details-inner">
+                <div class="pt-3 border-t border-[#cfa06e]/30 text-sm text-[#f0d8be]">
+                  <strong>Aura Tanah (土):</strong> Kokoh bak batu karang—berwibawa sebagai komandan penjaga dan langsung menaruh kewaspadaan tinggi terhadap gelang merah Angin.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Penjaga, Warga, Penjual & Tokoh Lain (民, soft gold #ecc068) -->
+          <article role="button" tabindex="0" aria-expanded="false"
+            class="char-card festival-card rounded-2xl p-6 relative overflow-hidden md:col-span-2 lg:col-span-2"
+            style="--aura-color: #ecc068; --aura-rgb: 236, 192, 104;">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-2 -bottom-5 font-jp font-extrabold text-8xl text-[#ecc068]/[0.08] select-none">民</div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="char-emblem w-16 h-16 rounded-full shrink-0 flex items-center justify-center shadow-lg border-2 border-ink-primary/30" style="background-color: #ecc068; color: #261803;">
+                  <span class="font-jp font-extrabold text-3xl leading-none">民</span>
+                </div>
+                <div>
+                  <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-night-950 text-gold-soft border border-gold-soft/25 mb-1">
+                    Ansambel & Pendukung
+                  </span>
+                  <h3 class="font-jp font-bold text-xl sm:text-2xl text-ink-primary">Penjaga, Warga, Penjual & Tokoh Lain</h3>
+                </div>
+              </div>
+              <span class="text-xs text-ink-muted border border-gold-soft/20 rounded-full px-2.5 py-1 shrink-0">Ketuk</span>
+            </div>
+            <p class="text-ink-secondary text-base leading-relaxed relative z-10">
+              Menghidupkan suasana kota dan kemeriahan Festival Naga di Yotsuba.
+            </p>
+            <div class="char-details relative z-10">
+              <div class="char-details-inner">
+                <div class="pt-3 border-t border-[#ecc068]/30 text-sm text-gold-bright">
+                  <strong>Aura Kota Yotsuba (民):</strong> Membangun atmosfer panggung yang hidup—mulai dari ketegangan patroli penjaga hingga hiruk-pikuk pedagang dan warga saat Festival Naga berlangsung.
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. DUA POSISI VOLUNTEER                                             -->
+    <!-- =================================================================== -->
+    <section id="posisi" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">05 · Pembagian Peran</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">Dua Posisi Volunteer</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-thread to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Kartu Aktor (役者) -->
+          <div class="festival-card rounded-2xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1.5 rounded-xl bg-thread/20 border border-thread/55 font-jp font-bold text-2xl text-ink-primary">
+                役者
+              </span>
+              <svg class="w-9 h-9 text-gold-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 0-8 2.2-8 6.5 0 5.5 3.6 9.8 8 11.5 4.4-1.7 8-6 8-11.5C20 5.2 16.5 3 12 3z"/>
+                <path stroke-linecap="round" d="M8.5 10.5c.8-.7 1.7-.7 2.5 0M13 10.5c.8-.7 1.7-.7 2.5 0M9 15c1.8 1.5 4.2 1.5 6 0"/>
+              </svg>
+            </div>
+            <h3 class="font-jp font-bold text-2xl text-gold-soft mb-2.5">Aktor (役者)</h3>
+            <p class="text-ink-secondary text-base leading-relaxed">
+              Berakting memerankan karakter secara langsung di atas panggung, menghidupkan gestur, ekspresi, dan dinamika adegan.
+            </p>
+          </div>
+
+          <!-- Kartu Seiyuu (声優) -->
+          <div class="festival-card rounded-2xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1.5 rounded-xl bg-gold-soft/15 border border-gold-soft/45 font-jp font-bold text-2xl text-gold-soft">
+                声優
+              </span>
+              <svg class="w-9 h-9 text-thread-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="9" y="2" width="6" height="11" rx="3"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/>
+              </svg>
+            </div>
+            <h3 class="font-jp font-bold text-2xl text-gold-soft mb-2.5">Seiyuu (声優)</h3>
+            <p class="text-ink-secondary text-base leading-relaxed">
+              Mengisi suara dan menghidupkan emosi karakter melalui penyampaian dialog yang ekspresif.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. PEMILIHAN KARAKTER (CASTING) + STEMPEL HANKO 役                  -->
+    <!-- =================================================================== -->
+    <section id="casting" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <!-- Header dengan Stempel Hanko Jepang 役 -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 text-center sm:text-left">
+          <div>
+            <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">06 · Audisi Peran</span>
+            <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">Pemilihan Karakter (Casting)</h2>
+            <div class="w-20 h-0.5 bg-gradient-to-r from-thread to-transparent mx-auto sm:mx-0 mt-3"></div>
+          </div>
+
+          <!-- Stempel Tinta Merah Jepang (Hanko 役 — Peran) -->
+          <button type="button" id="hanko-stamp-btn" title="Ketuk untuk mengecap stempel peran"
+            class="hanko-seal shrink-0 w-18 h-18 rounded-xl border-[3px] border-thread bg-thread/15 flex flex-col items-center justify-center text-thread-glow select-none p-2">
+            <span class="font-jp font-extrabold text-3xl leading-none">役</span>
+            <span class="text-[10px] font-bold tracking-widest uppercase mt-0.5 text-gold-bright">PERAN</span>
+          </button>
+        </div>
+
+        <!-- 4 Langkah Bernomor -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Langkah 1 -->
+          <div class="festival-card rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-11 h-11 rounded-full shrink-0 bg-thread text-ink-primary font-jp font-bold text-xl flex items-center justify-center shadow-[0_0_16px_rgba(227,52,63,0.48)]">
+              1
+            </span>
+            <div>
+              <h3 class="font-jp font-bold text-lg text-ink-primary mb-1">Baca Deskripsi & Dialog</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Baca deskripsi karakter dan dialog yang dibagikan di grup.
+              </p>
+            </div>
+          </div>
+
+          <!-- Langkah 2 -->
+          <div class="festival-card rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-11 h-11 rounded-full shrink-0 bg-thread text-ink-primary font-jp font-bold text-xl flex items-center justify-center shadow-[0_0_16px_rgba(227,52,63,0.48)]">
+              2
+            </span>
+            <div>
+              <h3 class="font-jp font-bold text-lg text-ink-primary mb-1">Pilih Karakter</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Pilih karakter yang ingin diperankan atau diisi suaranya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Langkah 3 -->
+          <div class="festival-card rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-11 h-11 rounded-full shrink-0 bg-thread text-ink-primary font-jp font-bold text-xl flex items-center justify-center shadow-[0_0_16px_rgba(227,52,63,0.48)]">
+              3
+            </span>
+            <div>
+              <h3 class="font-jp font-bold text-lg text-ink-primary mb-1">Rekam Video Singkat</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Rekam video singkat membawakan dialognya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Langkah 4 -->
+          <div class="festival-card rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-11 h-11 rounded-full shrink-0 bg-thread text-ink-primary font-jp font-bold text-xl flex items-center justify-center shadow-[0_0_16px_rgba(227,52,63,0.48)]">
+              4
+            </span>
+            <div>
+              <h3 class="font-jp font-bold text-lg text-ink-primary mb-1">Upload & Kirim Link</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Upload ke <strong class="text-ink-primary">YouTube</strong> atau <strong class="text-ink-primary">Google Drive</strong>, lalu kirim link-nya ke panitia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Callout Note -->
+        <div class="mt-6 rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-night-800 via-night-900 to-night-800 border border-gold-soft/40 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-full bg-gold-soft/15 border border-gold-soft/45 flex items-center justify-center shrink-0 text-gold-soft">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </div>
+          <p class="text-ink-primary text-base leading-relaxed">
+            <strong class="text-gold-soft">Setiap orang punya perannya masing-masing.</strong> Kalau tidak terpilih di karakter pilihanmu, masih ada karakter lain yang bisa kamu pegang.
+          </p>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. JADWAL LATIHAN (3 KARTU RINGKAS & FLEKSIBEL)                     -->
+    <!-- =================================================================== -->
+    <section id="jadwal" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">07 · Komitmen Latihan</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">Jadwal Latihan</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-thread to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Kartu 1: Latihan Perdana -->
+          <article class="festival-card rounded-2xl p-6 flex flex-col justify-between border-gold-soft/35">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-night-950 border border-gold-soft/35 flex items-center justify-center text-gold-soft mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-gold-soft mb-1">
+                Awal Pertemuan
+              </span>
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-2">Latihan Perdana</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Dimulai <strong class="text-ink-primary">satu minggu sebelum masuk kuliah</strong>. Harapannya seluruh volunteer sudah hadir saat latihan perdana dimulai.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu 2: Latihan Rutin 3x Seminggu Fleksibel -->
+          <article class="festival-card rounded-2xl p-6 flex flex-col justify-between border-gold-soft/35">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-night-950 border border-gold-soft/35 flex items-center justify-center font-jp font-bold text-gold-soft text-xl mb-4">
+                3×
+              </div>
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-gold-soft mb-1">
+                Rutin & Adaptif
+              </span>
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-2">Latihan Rutin (3× Seminggu · Fleksibel)</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Tiga kali seminggu tanpa pembagian kaku per hari, dan intensitasnya <strong class="text-gold-soft">bisa bertambah makin sering</strong> mendekati hari H.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu 3: Latihan Fighting (Aksen Merah Benang #e3343f) -->
+          <article class="rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-[#470d17] via-[#2c070e] to-[#190408] border-2 border-thread shadow-[0_0_28px_rgba(227,52,63,0.38)]">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-thread text-ink-primary flex items-center justify-center font-jp font-bold text-xl shadow">
+                  武
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-thread text-ink-primary shadow">
+                  Wajib Adegan Fight
+                </span>
+              </div>
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-gold-soft mb-1">
+                Koreografi Aksi
+              </span>
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-2">Latihan Fighting</h3>
+              <p class="text-ink-primary text-base leading-relaxed">
+                Wajib diikuti oleh karakter yang memiliki adegan <em class="text-gold-bright">fight</em>, dan terbuka bagi volunteer lain yang ingin ikut belajar.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. PROSES SAMPAI HARI H (VERTICAL TIMELINE DENGAN BENANG MERAH)     -->
+    <!-- =================================================================== -->
+    <section id="proses" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">08 · Tahapan Produksi</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">Proses Sampai Hari H</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-thread to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <!-- Timeline Vertikal dengan Garis Benang Merah -->
+        <ol class="relative border-l-[3px] border-thread ml-5 sm:ml-8 space-y-8">
+          <!-- Tahap 1 -->
+          <li class="pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[18px] top-1 w-8 h-8 rounded-full bg-night-950 border-2 border-thread text-thread-glow font-jp font-bold text-sm flex items-center justify-center shadow-[0_0_14px_rgba(227,52,63,0.6)]">
+              1
+            </span>
+            <div class="festival-card rounded-2xl p-5 sm:p-6">
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-1.5">Casting dan Pembagian Peran</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Seleksi video dialog dari seluruh volunteer untuk menentukan pembagian peran aktor maupun seiyuu yang paling sesuai.
+              </p>
+            </div>
+          </li>
+
+          <!-- Tahap 2 -->
+          <li class="pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[18px] top-1 w-8 h-8 rounded-full bg-night-950 border-2 border-thread text-thread-glow font-jp font-bold text-sm flex items-center justify-center shadow-[0_0_14px_rgba(227,52,63,0.6)]">
+              2
+            </span>
+            <div class="festival-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 class="font-jp font-bold text-xl text-ink-primary">Reading Sambil Blocking</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-soft/15 text-gold-soft border border-gold-soft/35">
+                  Sekitar 3 Minggu
+                </span>
+              </div>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Mencari gerakan dan penempatan panggung sambil membaca naskah. <strong class="text-ink-primary">Aktor dan seiyuu sama-sama hadir</strong> serta berdiskusi soal kecocokan dialog (sekitar 3 minggu).
+              </p>
+            </div>
+          </li>
+
+          <!-- Tahap 3 -->
+          <li class="pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[18px] top-1 w-8 h-8 rounded-full bg-night-950 border-2 border-thread text-thread-glow font-jp font-bold text-sm flex items-center justify-center shadow-[0_0_14px_rgba(227,52,63,0.6)]">
+              3
+            </span>
+            <div class="festival-card rounded-2xl p-5 sm:p-6">
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-1.5">Rekaman Seiyuu</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Jadwal rekaman menyesuaikan kesediaan masing-masing seiyuu. Selama proses rekaman berlangsung, <strong class="text-ink-primary">aktor tetap berlatih</strong> dan <strong class="text-ink-primary">seiyuu tetap mendampingi</strong>.
+              </p>
+            </div>
+          </li>
+
+          <!-- Tahap 4 -->
+          <li class="pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[18px] top-1 w-8 h-8 rounded-full bg-night-950 border-2 border-thread text-thread-glow font-jp font-bold text-sm flex items-center justify-center shadow-[0_0_14px_rgba(227,52,63,0.6)]">
+              4
+            </span>
+            <div class="festival-card rounded-2xl p-5 sm:p-6">
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-1.5">Latihan Memakai Rekaman</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Menyelaraskan timing akting, koreografi, dan efek panggung secara penuh menggunakan hasil audio rekaman seiyuu hingga matang.
+              </p>
+            </div>
+          </li>
+
+          <!-- Tahap 5: Tampil di Hari H -->
+          <li class="pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[18px] top-1 w-8 h-8 rounded-full bg-thread border-2 border-gold-bright text-ink-primary font-jp font-bold text-sm flex items-center justify-center shadow-[0_0_18px_rgba(236,192,104,0.75)]">
+              ★
+            </span>
+            <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#3d0d17] to-[#23060c] border border-gold-soft/60 shadow-lg">
+              <h3 class="font-jp font-bold text-xl text-gold-bright mb-1.5">Tampil di Hari H</h3>
+              <p class="text-ink-primary text-base leading-relaxed">
+                Pementasan utama drama <strong class="text-gold-bright">Akai Ito (赤い糸)</strong> di hadapan seluruh pengunjung festival NIMATS 2027!
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. BENEFIT VOLUNTEER                                               -->
+    <!-- =================================================================== -->
+    <section id="benefit" class="reveal-block relative z-10 py-14 sm:py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-sm uppercase tracking-widest text-gold-soft font-semibold">09 · Apresiasi Tim</span>
+          <h2 class="font-jp font-bold text-2xl sm:text-4xl text-ink-primary mt-1.5">Benefit Volunteer</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-thread to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Benefit 1: Konsumsi di Hari H -->
+          <div class="festival-card rounded-2xl p-7 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-night-950 border border-gold-soft/35 flex items-center justify-center shrink-0 text-gold-soft">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 11h18a9 9 0 01-18 0z"/>
+                <path stroke-linecap="round" d="M8 20h8M6 7l12-3M6 9l12-1"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-1.5">Konsumsi di Hari H</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Konsumsi disediakan penuh untuk seluruh volunteer saat bertugas di hari H.
+              </p>
+            </div>
+          </div>
+
+          <!-- Benefit 2: Free Pass Hari H -->
+          <div class="festival-card rounded-2xl p-7 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-night-950 border border-thread/50 flex items-center justify-center shrink-0 text-thread-glow">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7a2 2 0 012-2h12a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H6a2 2 0 01-2-2v-3a2 0 000-4V7z"/>
+                <path stroke-linecap="round" stroke-dasharray="2 2" d="M10 5v14"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-jp font-bold text-xl text-ink-primary mb-1.5">Free Pass Hari H</h3>
+              <p class="text-ink-secondary text-base leading-relaxed">
+                Akses masuk ke acara festival NIMATS di hari H secara gratis tanpa bayar tiket.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thread-node" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 11. PENUTUP & FOOTER                                                -->
+    <!-- =================================================================== -->
+    <section id="penutup" class="reveal-block relative z-10 pt-10 pb-16 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="relative rounded-3xl p-7 sm:p-10 text-center bg-gradient-to-b from-[#290910] to-[#150307] border-2 border-thread/80 shadow-[0_0_40px_rgba(227,52,63,0.28)]">
+          <div class="w-12 h-12 rounded-full bg-night-950 border-2 border-gold-soft mx-auto -mt-13 mb-5 flex items-center justify-center shadow-lg">
+            <span class="font-jp font-bold text-thread-glow text-xl">縁</span>
+          </div>
+
+          <p class="font-jp font-bold text-xl sm:text-2xl text-ink-primary leading-relaxed">
+            “Ada kendala atau pertanyaan? Bilang dari awal ke divisi drama, kita cari solusinya bareng.”
+          </p>
+
+          <p class="mt-4 text-ink-secondary text-base">
+            Mari rajut cerita <strong class="text-gold-soft">Akai Ito</strong> bersama di panggung NIMATS 2027!
+          </p>
+
+          <div class="mt-6">
+            <a href="#pembuka" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-night-800 hover:bg-night-700 border border-gold-soft/35 text-gold-soft text-sm font-medium transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+              </svg>
+              <span>Kembali ke Atas</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-gold-soft/20 bg-[#0e0305] py-8 px-4 text-center">
+      <p class="font-jp font-semibold text-base text-gold-soft tracking-wide">
+        Divisi Drama NIMATS 2027 · Pendidikan Bahasa Jepang
+      </p>
+      <p class="text-sm text-ink-muted mt-1">
+        Akai Ito (赤い糸) · Festival Naga Yotsuba
+      </p>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: BENANG MERAH SCROLL, LAMPION TAP, AURA TOKOH, STEMPEL     -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const isReducedMotion = () => reducedMotionQuery.matches;
+
+      /* -------------------------------------------------------------------
+       * 1. Benang Merah Kontinu (Akai Ito) yang Tergambar Saat Scroll
+       * ------------------------------------------------------------------- */
+      const wrapper = document.getElementById('story-canvas-wrapper');
+      const svgCanvas = document.getElementById('akai-ito-svg');
+      const basePath = document.getElementById('akai-ito-base');
+      const activePath = document.getElementById('akai-ito-active');
+      const knotsGroup = document.getElementById('akai-ito-knots');
+      const nodes = document.querySelectorAll('.thread-node');
+      let totalLength = 0;
+
+      function buildAkaiItoThread() {
+        if (!wrapper || !svgCanvas || !basePath || !activePath || !knotsGroup) return;
+
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const width = wrapper.offsetWidth;
+        const height = wrapper.offsetHeight;
+
+        svgCanvas.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        knotsGroup.innerHTML = '';
+
+        const isMobile = width < 640;
+        const leftX = isMobile ? width * 0.07 : width * 0.13;
+        const rightX = isMobile ? width * 0.93 : width * 0.87;
+
+        const points = [{ x: width * 0.5, y: 130 }];
+
+        nodes.forEach((node, index) => {
+          const nRect = node.getBoundingClientRect();
+          const yPos = nRect.top - wrapperRect.top + nRect.height / 2;
+          const xPos = index % 2 === 0 ? rightX : leftX;
+          points.push({ x: xPos, y: yPos });
+        });
+
+        const penutupSection = document.getElementById('penutup');
+        if (penutupSection) {
+          const pRect = penutupSection.getBoundingClientRect();
+          points.push({ x: width * 0.5, y: pRect.top - wrapperRect.top + 42 });
+        }
+
+        if (points.length < 2) return;
+
+        let pathData = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        for (let i = 0; i < points.length - 1; i++) {
+          const p0 = points[i];
+          const p1 = points[i + 1];
+          const midY = (p0.y + p1.y) / 2;
+          pathData += ` C ${p0.x.toFixed(1)} ${midY.toFixed(1)}, ${p1.x.toFixed(1)} ${midY.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+        }
+
+        basePath.setAttribute('d', pathData);
+        activePath.setAttribute('d', pathData);
+
+        // Tambahkan simpul merah bercahaya di titik transisi bagian
+        points.slice(1, -1).forEach((pt) => {
+          const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          halo.setAttribute('cx', pt.x.toFixed(1));
+          halo.setAttribute('cy', pt.y.toFixed(1));
+          halo.setAttribute('r', '7.5');
+          halo.setAttribute('fill', '#e3343f');
+          halo.setAttribute('fill-opacity', '0.3');
+
+          const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          core.setAttribute('cx', pt.x.toFixed(1));
+          core.setAttribute('cy', pt.y.toFixed(1));
+          core.setAttribute('r', '3.5');
+          core.setAttribute('fill', '#ff6b74');
+          core.setAttribute('stroke', '#fbf5f3');
+          core.setAttribute('stroke-width', '1');
+
+          knotsGroup.appendChild(halo);
+          knotsGroup.appendChild(core);
+        });
+
+        totalLength = activePath.getTotalLength();
+        activePath.style.strokeDasharray = `${totalLength}`;
+
+        if (isReducedMotion()) {
+          activePath.style.strokeDashoffset = '0';
+        } else {
+          updateThreadProgress();
+        }
+      }
+
+      function updateThreadProgress() {
+        if (isReducedMotion() || !totalLength) return;
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? (scrollTop + window.innerHeight * 0.28) / (maxScroll + window.innerHeight * 0.28) : 1;
+        const clamped = Math.min(Math.max(progress, 0.06), 1);
+        activePath.style.strokeDashoffset = `${totalLength * (1 - clamped)}`;
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. Lampion Merah Interaktif (Chochin Tap/Click Swing + Burst Glow)
+       * ------------------------------------------------------------------- */
+      document.querySelectorAll('.lantern-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.add('burst');
+          if (!isReducedMotion()) {
+            btn.classList.remove('swing-tap');
+            void btn.offsetWidth; // trigger reflow untuk mengulang animasi ayunan
+            btn.classList.add('swing-tap');
+          }
+          window.setTimeout(() => {
+            btn.classList.remove('burst');
+          }, 950);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 3. Kartu Tokoh Interaktif (Aura Elemen & Detail Karakter)
+       * ------------------------------------------------------------------- */
+      const charCards = document.querySelectorAll('.char-card');
+      charCards.forEach((card) => {
+        const toggleCard = () => {
+          const willActivate = !card.classList.contains('is-active');
+          charCards.forEach((c) => {
+            c.classList.remove('is-active');
+            c.setAttribute('aria-expanded', 'false');
+          });
+          if (willActivate) {
+            card.classList.add('is-active');
+            card.setAttribute('aria-expanded', 'true');
+          }
+        };
+
+        card.addEventListener('click', toggleCard);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. Stempel Hanko Jepang (役) pada Bagian Casting
+       * ------------------------------------------------------------------- */
+      const hankoBtn = document.getElementById('hanko-stamp-btn');
+      if (hankoBtn) {
+        hankoBtn.addEventListener('click', () => {
+          if (isReducedMotion()) return;
+          hankoBtn.classList.remove('stamped');
+          void hankoBtn.offsetWidth;
+          hankoBtn.classList.add('stamped');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. IntersectionObserver: Reveal Section, Active Nav Pill, & Hanko Stamp
+       * ------------------------------------------------------------------- */
+      function initObservers() {
+        const sections = document.querySelectorAll('section[id]');
+        const navPills = document.querySelectorAll('.nav-pill');
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                if (entry.target.id === 'casting' && hankoBtn) {
+                  hankoBtn.classList.add('stamped');
+                }
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        document.querySelectorAll('.reveal-block').forEach((sec) => {
+          if (isReducedMotion()) {
+            sec.classList.add('is-visible');
+          } else {
+            revealObserver.observe(sec);
+          }
+        });
+
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const currentId = entry.target.getAttribute('id');
+                navPills.forEach((pill) => {
+                  const matched = pill.getAttribute('href') === `#${currentId}`;
+                  pill.classList.toggle('active', matched);
+                  if (matched) {
+                    pill.scrollIntoView({
+                      behavior: isReducedMotion() ? 'auto' : 'smooth',
+                      block: 'nearest',
+                      inline: 'center'
+                    });
+                  }
+                });
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+        );
+
+        sections.forEach((sec) => navObserver.observe(sec));
+      }
+
+      window.addEventListener('load', () => {
+        buildAkaiItoThread();
+        initObservers();
+      });
+
+      window.addEventListener('resize', buildAkaiItoThread);
+      window.addEventListener('scroll', updateThreadProgress, { passive: true });
+    })();
+  </script>
+</body>
+</html>
+```
